@@ -8,6 +8,15 @@ It keeps itself authorised (Pinterest tokens expire after 30 days; this refreshe
 
 MIT licensed.
 
+## Who it helps
+
+- **Small shops and creators who post to Pinterest** and want an AI assistant (Claude, or any MCP client) to schedule pins from a folder of images, read pin stats and manage boards.
+- **Developers** who need the whole v5 API, with token refresh handled and a test that goes red when Pinterest adds an endpoint.
+
+## Want it set up for you?
+
+If you would rather not deal with Pinterest app access and OAuth yourself, I can set it up for you and hand it over, in your name. Get in touch through [nasdigital.co.uk](https://nasdigital.co.uk).
+
 ## Install
 
 ```bash
