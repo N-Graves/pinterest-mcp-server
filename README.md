@@ -1,5 +1,7 @@
 # pinterest-mcp-server
 
+[![CI](https://github.com/N-Graves/pinterest-mcp-server/actions/workflows/ci.yml/badge.svg)](https://github.com/N-Graves/pinterest-mcp-server/actions/workflows/ci.yml)
+
 A [Model Context Protocol](https://modelcontextprotocol.io) server for the **Pinterest API v5**.
 
 **263 of Pinterest's 266 published operations** are reachable. The three that are not are the OAuth token endpoints, excluded for a security reason rather than an access one. A test compares the catalogue against Pinterest's own OpenAPI spec, so when Pinterest ships an endpoint the build goes red.
