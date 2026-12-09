@@ -62,6 +62,34 @@ Pinterest's refresh tokens rotate: each refresh returns a new one. Two MCP clien
 
 `PINTEREST_ACCESS_TOKEN=...` still works, exactly as in 1.0.0 — a token generated in the developer portal. It does not refresh, so it stops working after 30 days, and the server says so when it starts.
 
+## Use it with Claude
+
+Needs Node.js 20 or newer. The server talks over stdio, so any MCP client can run it. Credentials are explained under Configuration / Authentication below; the values here are placeholders.
+
+**Claude Code:**
+
+```bash
+claude mcp add pinterest-mcp -e PINTEREST_ACCESS_TOKEN=your-pinterest-token -- npx -y @nasdigitaluk/pinterest-mcp
+```
+
+**Claude Desktop** (`claude_desktop_config.json`), or any client that takes the same shape:
+
+```json
+{
+  "mcpServers": {
+    "pinterest-mcp": {
+      "command": "npx",
+      "args": ["-y", "@nasdigitaluk/pinterest-mcp"],
+      "env": {
+        "PINTEREST_ACCESS_TOKEN": "your-pinterest-token"
+      }
+    }
+  }
+}
+```
+
+Restart the client, then ask it to list the tools from `pinterest-mcp`. Set `MCP_READ_ONLY=1` while you are trying it out, so nothing can be changed.
+
 ## Configuration
 
 | Variable | |
@@ -162,6 +190,26 @@ curl -sL https://raw.githubusercontent.com/pinterest/api-description/main/v5/ope
 npm run generate && npm test
 ```
 
+## Build from source
+
+```bash
+git clone https://github.com/N-Graves/pinterest-mcp-server.git
+cd pinterest-mcp-server
+npm ci
+npm run build
+npm test
+```
+
+| Command | What it does |
+|---|---|
+| `npm run build` | Build into `dist/` |
+| `npm run generate` | Regenerate the operation catalogue from the vendored API spec |
+| `npm run start` | Run the built server on stdio |
+| `npm run test` | Run the tests |
+| `npm run lint` | Type-check (`tsc --noEmit`) |
+| `npm run smoke` | Build, then run the smoke check against the built output |
+| `npm run prepublishOnly` | Runs automatically before `npm publish` |
+
 ## Testing
 
 ```bash
@@ -175,6 +223,10 @@ node scripts/live-check.mjs  # against your real account, read-only
 ## Built on
 
 [`@nasdigitaluk/mcp-server-core`](https://github.com/N-Graves/mcp-server-core).
+
+## Contributing and security
+
+See [CONTRIBUTING.md](CONTRIBUTING.md) for how to report a problem or send a change, and [SECURITY.md](SECURITY.md) for reporting a vulnerability privately. Changes are listed in [CHANGELOG.md](CHANGELOG.md).
 
 ## Licence
 
